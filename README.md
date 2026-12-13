@@ -4,7 +4,7 @@ Node.js client for KPN IRMA APIs hosted by Grexx (acceptatie: `service-accept.gr
 
 The previous [developer.kpn.com](https://developer.kpn.com/) client (Disturbance Check, Internet Speed Check, SIM Swap, Mobile Services Management) is still published from `@wyre-ai/node-kpn/legacy`.
 
-- One runtime dependency: [`undici`](https://github.com/nodejs/undici) (`^6`), used only for per-connection URLs (its own `fetch` with a DNS-guarded `Agent`). Everything else is native `fetch` and `node:crypto` (Node 20+).
+- One runtime dependency: [`undici`](https://github.com/nodejs/undici) (`^6`), used only for per-connection URLs (its own `fetch` with a DNS-guarded `Agent`). Everything else is native `fetch` and `node:crypto` (Node 22+).
 - Dual ESM + CJS build with TypeScript types.
 - OAuth client-credentials (`scope=all`) with a process-wide token cache. The token request uses HTTP Basic. `/realtime` uses the Bearer token only.
 - Sliding-window rate limiting (at most 25 requests in any 5 s) and typed errors, including IRMA code `108` (Too Many Requests).
