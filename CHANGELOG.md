@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 7.3.8 (via vitest ^3.2.4) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Added
 
 - Per-connection Grexx URLs (WYREAI-525, planned for v2.2.0): `X-Grexx-Api-Url` and `X-Grexx-Token-Url`, both or neither, honoured only with the credential headers. When both are absent or empty (including when only the credential headers are sent), the URLs come from `KPN_GREXX_BASE_URL` (required, no default) and `KPN_GREXX_TOKEN_URL` (optional, defaults to the acceptatie token endpoint), as before. Each URL must be https on port 443 with no userinfo, query or fragment, have a host exactly in `GREXX_ALLOWED_HOSTS` (`service.grexx.today`, `service-accept.grexx.today`), and match its path rule (token exactly `/oauth/access_token`; API under `/interfaces/kpn/`). Header URLs turn on `ssrfGuard`: DNS is checked before every request and again at socket connect, and private, loopback, link-local, metadata and reserved addresses are refused. Redirects stay refused.
