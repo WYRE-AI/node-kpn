@@ -75,5 +75,8 @@
   },
   "dependencies": {
     "undici": "^6.29.1"
+  },
+  "overrides": {
+    "tar": "^7.5.24"
   }
 }
