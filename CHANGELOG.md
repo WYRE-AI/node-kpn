@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 7.3.8 (via vitest ^3.2.4) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
+### Changed
+
+- Minimum Node.js version raised from 22.0.0 to 22.12.0 (`engines.node` and README) to match the range Vite 7.3.8 supports (`^20.19.0 || >=22.12.0`). Consumers of `@wyre-ai/node-kpn`, including `@wyre-ai/kpn-mcp`, that still declare `>=22.0.0` should move to Node.js 22.12.0 or later; with `engine-strict` enabled, installs on Node 22.0 through 22.11 fail.
+
 ### Added
 
 - Per-connection Grexx URLs (WYREAI-525, planned for v2.2.0): `X-Grexx-Api-Url` and `X-Grexx-Token-Url`, both or neither, honoured only with the credential headers. When both are absent or empty (including when only the credential headers are sent), the URLs come from `KPN_GREXX_BASE_URL` (required, no default) and `KPN_GREXX_TOKEN_URL` (optional, defaults to the acceptatie token endpoint), as before. Each URL must be https on port 443 with no userinfo, query or fragment, have a host exactly in `GREXX_ALLOWED_HOSTS` (`service.grexx.today`, `service-accept.grexx.today`), and match its path rule (token exactly `/oauth/access_token`; API under `/interfaces/kpn/`). Header URLs turn on `ssrfGuard`: DNS is checked before every request and again at socket connect, and private, loopback, link-local, metadata and reserved addresses are refused. Redirects stay refused.

@@ -149,7 +149,7 @@ That entry point is the v1 Apigee client (gateway + MSM realms, JSON resources).
 
 ## Requirements
 
-- Node.js >= 20
+- Node.js >= 22.12
 - Grexx API username, password, and interface base URL (portal: API Gegevens). Production token URL and base URL differ from acceptatie.
 
 ## License
